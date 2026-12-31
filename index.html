@@ -26,6 +26,9 @@ section{padding:clamp(56px,9vw,112px) max(5vw,20px)}
 .hero{display:flex;align-items:flex-end;color:#fff;background:linear-gradient(#3b0f45,#8d1c58 38%,#e8413f 74%,#ffab3d)}
 .hero{position:relative;overflow:hidden;min-height:100svh;align-items:flex-start}
 .hero .in{width:100%;margin:0 auto}
+.la{position:absolute;pointer-events:none;-webkit-mask-image:linear-gradient(#000 45%,transparent 96%);mask-image:linear-gradient(#000 45%,transparent 96%)}
+#city{left:0;bottom:14%;width:100%;height:max(26vw,34svh);object-fit:cover;object-position:78% 100%}
+#palms{right:2vw;bottom:0;height:88%;width:auto}
 #sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
 #bug{--w:min(47vw,76svh,780px);position:absolute;left:calc(50% - var(--w)*.1);bottom:4svh;width:var(--w);padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transform:rotate(26deg) scaleX(-1)}
 #bug:focus-visible{outline:4px solid #fff;outline-offset:8px;border-radius:20px}
@@ -35,7 +38,7 @@ section{padding:clamp(56px,9vw,112px) max(5vw,20px)}
 @keyframes rip{15%{transform:rotate(-7deg) scale(1.03,.97)}35%{transform:rotate(4deg)}55%{transform:rotate(-4deg)}75%{transform:rotate(2deg)}}
 @media(prefers-reduced-motion:reduce){#bug img{animation:none!important}}
 h1{font-size:min(21.5vw,26svh,250px);line-height:.86;position:relative;z-index:1}
-.hero small{position:absolute;z-index:3;left:max(5vw,20px);bottom:16px;max-width:21em;color:var(--ink)}
+.hero small{position:absolute;z-index:3;left:max(5vw,20px);bottom:16px;max-width:29em;color:var(--ink)}
 h1 span{display:block}
 h1 b{font-weight:400}
 #t{margin-left:1.35em}
@@ -63,16 +66,16 @@ figcaption{padding-top:8px;font-size:16px}
 .mid{background:var(--ink);color:#fff}
 #clock{display:flex;justify-content:center;gap:clamp(14px,5vw,64px);text-align:center;font-size:16px}
 #clock .big{display:block;font-size:clamp(76px,19vw,230px);line-height:.85;color:var(--gold);min-width:1.05em}
-@media(max-width:760px){h1{font-size:min(31vw,17svh)}h1 b{display:block}h1 b+b{margin-left:.12em}#t{margin-left:.5em}#bug{--w:min(84vw,50svh);left:calc(60% - var(--w)/2);bottom:17svh;transform:rotate(62deg) scaleX(-1)}}
+@media(max-width:760px){.hero small{font-size:13px}#city{height:32svh;bottom:22%;object-position:100% 100%}#palms{right:-7vw;height:80%}h1{font-size:min(31vw,17svh)}h1 b{display:block}h1 b+b{margin-left:.12em}#t{margin-left:.5em}#bug{--w:min(84vw,50svh);left:calc(60% - var(--w)/2);bottom:19svh;transform:rotate(62deg) scaleX(-1)}}
 @media(max-width:600px){.art img{aspect-ratio:4/5;object-fit:cover;object-position:47% 50%}figure{grid-column:span 3}figure:last-child:nth-child(even){grid-column:span 6}figure:first-child img,figure:first-child .slot{aspect-ratio:4/5}}
 </style>
 </head>
 <body>
 
-<section class="hero"><div class="in"><h1><span><b>Happy</b> <b>birthday,</b></span> <span id="t">Toots!</span></h1></div>
+<section class="hero"><img class="la" id="city" src="skyline.svg" alt=""><img class="la" id="palms" src="palms.webp" alt=""><div class="in"><h1><span><b>Happy</b> <b>birthday,</b></span> <span id="t">Toots!</span></h1></div>
 <button id="bug" type="button" aria-label="Tap the June bug"><img src="junebug.webp" alt=""><i id="butt"></i></button>
 <canvas id="sky" aria-hidden="true"></canvas>
-<small>June bug photo by Betsy Bangert and Mike Burchett, <a href="https://www.flickr.com/photos/usgsbiml/16791627148">USGS Bee Lab</a>. Public domain, background removed.</small></section>
+<small>June bug photo by Betsy Bangert and Mike Burchett, <a href="https://www.flickr.com/photos/usgsbiml/16791627148">USGS Bee Lab</a>. Public domain, background removed. Skyline traced from a photo by <a href="https://commons.wikimedia.org/wiki/File:Skyline_view_of_Los_Angeles,_California_LCCN2013631687.tif">Carol M. Highsmith</a>, Library of Congress. Venice Beach palms from a photo by <a href="https://commons.wikimedia.org/wiki/File:Venice_Beach_palm_trees_at_sunset_(Unsplash).jpg">Stuart Guest-Smith</a>, CC0.</small></section>
 
 <section class="art"><img src="insects.jpg" width="1892" height="1281" alt="17th century painting of a green longhorn beetle, a bumblebee, moths and other insects with orange flowers, by Jan van Kessel the elder">
 <small>Jan van Kessel the elder (1626–1679), <i>Insects</i>, oil on copper. Photo by Andrew Norman, © The Fitzwilliam Museum, Cambridge, via <a href="https://commons.wikimedia.org/wiki/File:Jan_van_Kessel_the_elder_(1626-1679)_-_Insects_-_506_-_Fitzwilliam_Museum.jpg">Wikimedia Commons</a>.</small></section>
