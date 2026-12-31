@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy birthday, Isabela</title>
+<meta name="claude:search" content="A birthday web page for Isabela. Large blackletter type on a sunset gradient, space for a personal note, a photo wall and a live countdown to midnight Pacific time on New Year's Eve.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#3b0f45">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Grenze+Gotisch:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#240a2b;--plum:#3b0f45;--gold:#ffb52e;--pink:#ffd3d6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ink);color:var(--ink);color-scheme:light;font:18px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,.big{font-family:"Grenze Gotisch","Old English Text MT",Georgia,serif;font-weight:800;margin:0}
+section{padding:clamp(56px,9vw,112px) max(5vw,20px)}
+.in{max-width:1180px;margin:auto}
+[hidden]{display:none!important}
+
+.hero{min-height:100svh;display:flex;align-items:flex-end;color:#fff;background:linear-gradient(#3b0f45,#8d1c58 38%,#e8413f 74%,#ffab3d)}
+.hero .in{width:100%}
+h1{font-size:min(23vw,27svh,280px);line-height:.92}
+h1 span{display:block}
+
+.words{background:var(--pink)}
+#words p{margin:0 0 1em;max-width:32em;font-size:clamp(20px,2.4vw,26px);line-height:1.5}
+#words p:last-child{margin:0}
+.todo{opacity:.62}
+
+.photos{background:var(--gold)}
+#wall{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(10px,1.6vw,20px)}
+figure{margin:0;grid-column:span 2}
+figure:first-child{grid-column:span 6}
+figure img,.slot{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+figure:first-child img,figure:first-child .slot{aspect-ratio:16/10}
+.slot{display:grid;place-items:center;background:#e8413f;color:#fff;font-weight:600}
+figure:nth-child(2) .slot{background:#8d1c58}figure:nth-child(4) .slot{background:#3b0f45}
+figcaption{padding-top:8px;font-size:16px}
+
+.mid{background:var(--ink);color:#fff}
+#clock{display:flex;justify-content:center;gap:clamp(14px,5vw,64px);text-align:center;font-size:16px}
+#clock .big{display:block;font-size:clamp(76px,19vw,230px);line-height:.85;color:var(--gold);min-width:1.05em}
+@media(max-width:600px){figure{grid-column:span 3}figure:last-child:nth-child(even){grid-column:span 6}figure:first-child img,figure:first-child .slot{aspect-ratio:4/5}}
+</style>
+</head>
+<body>
+
+<section class="hero"><div class="in"><h1><span>Happy</span> <span>birthday,</span> <span>Isabela</span></h1></div></section>
+
+<section class="words"><div class="in" id="words"></div></section>
+
+<section class="photos"><div class="in" id="wall"></div></section>
+
+<section class="mid"><div class="in" id="clock" role="timer" aria-label="Time until midnight Pacific"></div></section>
+
+<script>
+{
+// WORDS: one line per paragraph, in quotes, separated by commas
+const WORDS=[];
+
+// PHOTOS: put files in the photos folder, e.g. {src:'photos/1.jpg',alt:'what it shows',caption:''}
+const PHOTOS=[
+  {src:'',alt:'',caption:''},
+  {src:'',alt:'',caption:''},
+  {src:'',alt:'',caption:''},
+  {src:'',alt:'',caption:''}
+];
+
+// Blank spots show in the preview but never on the real site
+const live=/(^|\.)wabs\.ink$/.test(location.hostname);
+const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
+
+if(WORDS.length)WORDS.forEach(w=>$('words').append(el('p','',w)));
+else if(live)$('words').parentElement.hidden=true;
+else $('words').append(el('p','todo','Your words go here'));
+
+const shown=live?PHOTOS.filter(p=>p.src):PHOTOS;
+if(!shown.length)$('wall').parentElement.hidden=true;
+shown.forEach(p=>{
+  const f=el('figure');
+  if(p.src){const m=new Image();m.src=p.src;m.alt=p.alt;f.append(m)}else f.append(el('div','slot','Photo'));
+  if(p.caption)f.append(el('figcaption','',p.caption));
+  $('wall').append(f);
+});
+
+const END=Date.parse('2027-01-01T00:00:00-08:00');
+const tick=()=>{
+  const s=Math.floor((END-Date.now())/1000),c=$('clock');
+  if(s<=0){c.replaceChildren(el('span','big','2027'));return}
+  c.replaceChildren(...[[Math.floor(s/3600),'hours'],[Math.floor(s/60)%60,'minutes'],[s%60,'seconds']].map(([n,l])=>{const d=el('div');d.append(el('span','big',String(n).padStart(2,'0')),l);return d}));
+  setTimeout(tick,1000);
+};
+tick();
+}
+</script>
+</body>
+</html>
