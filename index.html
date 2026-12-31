@@ -69,6 +69,8 @@ figure img{display:block;width:100%;height:auto}
 .mid{background:linear-gradient(#e8413f,#8d1c58 26%,#3b0f45 56%,var(--ink) 90%);color:#fff;padding-top:clamp(150px,20vw,280px)}
 #clock{display:flex;justify-content:center;gap:clamp(14px,5vw,64px);text-align:center;font-size:16px}
 #clock .big{display:block;font-size:clamp(76px,19vw,230px);line-height:.85;color:var(--gold);min-width:1.05em}
+#until{margin:clamp(22px,3vw,40px) 0 0;text-align:center;font-size:clamp(24px,3vw,38px);line-height:1.2;color:var(--pink)}
+.newyear #until{font:400 clamp(72px,11vw,150px)/1 "Mr De Haviland","Snell Roundhand",cursive;color:#fff;word-spacing:.12em}
 #syne{text-align:center;padding-top:clamp(64px,9vw,120px)}
 #syne p{margin:0 0 30px;white-space:pre-line;font:400 clamp(38px,5.2vw,68px)/1.05 "Mr De Haviland","Snell Roundhand",cursive;color:var(--pink)}
 #syne small{margin-top:26px;color:#d9bfe0}
@@ -76,7 +78,7 @@ figure img{display:block;width:100%;height:auto}
 #play svg{fill:currentColor}
 #play:hover{background:var(--gold);color:var(--ink)}
 #play:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.newyear #syne p{color:var(--gold);font-size:clamp(40px,6vw,80px)}
+.newyear #syne p{color:var(--gold)}
 @media(max-width:760px){.hero small{font-size:13px}#city{height:32svh;bottom:22%;object-position:100% 100%}#palms{right:-6vw;height:48%;bottom:14%}#palm2{left:-3vw;height:36%;bottom:20%}h1{font-size:min(35vw,20svh)}h1 b{display:block}h1 b+b{margin-left:.12em}#bug{--w:min(84vw,50svh);left:calc(60% - var(--w)/2);bottom:19svh;transform:rotate(62deg) scaleX(-1)}}
 @media(max-width:600px){.art img{aspect-ratio:4/5;object-fit:cover;object-position:47% 50%}#wall{grid-template-columns:1fr 1fr;grid-auto-flow:dense}.row{display:contents}.wide{grid-column:span 2}figure:not(.wide) img{aspect-ratio:3/4;object-fit:cover;object-position:50% 0}}
 </style>
@@ -86,7 +88,7 @@ figure img{display:block;width:100%;height:auto}
 <section class="hero"><img class="la" id="city" src="skyline.svg" alt=""><img class="la" id="palms" src="palms.webp" alt=""><img class="la" id="palm2" src="palm-left.webp" alt=""><div class="in"><h1><span><b>Happy</b> <b>birthday!</b></span></h1></div>
 <button id="bug" type="button" aria-label="Tap the June bug"><img src="junebug.webp" alt=""><i id="butt"></i></button>
 <canvas id="sky" aria-hidden="true"></canvas>
-<small>June bug photo by Betsy Bangert and Mike Burchett, <a href="https://www.flickr.com/photos/usgsbiml/16791627148">USGS Bee Lab</a>. Skyline traced from a photo by <a href="https://commons.wikimedia.org/wiki/File:Skyline_view_of_Los_Angeles,_California_LCCN2013631687.tif">Carol M. Highsmith</a>, Library of Congress. Venice Beach palms from a photo by <a href="https://commons.wikimedia.org/wiki/File:Venice_Beach_palm_trees_at_sunset_(Unsplash).jpg">Stuart Guest-Smith</a>, CC0.</small></section>
+<small>June bug photo by Betsy Bangert and Mike Burchett, <a href="https://www.flickr.com/photos/usgsbiml/16791627148">USGS Bee Lab</a>. Public domain, background removed. Skyline traced from a photo by <a href="https://commons.wikimedia.org/wiki/File:Skyline_view_of_Los_Angeles,_California_LCCN2013631687.tif">Carol M. Highsmith</a>, Library of Congress. Venice Beach palms from a photo by <a href="https://commons.wikimedia.org/wiki/File:Venice_Beach_palm_trees_at_sunset_(Unsplash).jpg">Stuart Guest-Smith</a>, CC0.</small></section>
 
 <section class="art"><div class="top"><img src="insects.jpg" width="1892" height="1281" alt="17th century painting of a green longhorn beetle, a bumblebee, moths and other insects with orange flowers, by Jan van Kessel the elder"></div></section>
 
@@ -99,13 +101,19 @@ figure img{display:block;width:100%;height:auto}
 </div>
 
 <section class="mid"><div class="in" id="clock" role="timer" aria-label="Time until midnight Pacific"></div>
+<p id="until">until your full year of being 34</p>
 <div id="syne">
-  <p lang="sco">For auld lang syne, my jo,
-For auld lang syne,
-We'll tak a cup o' kindness yet,
-For auld lang syne.</p>
+  <p>Should old acquaintance be forgot
+and never brought to mind?
+Should old acquaintance be forgot
+and days of auld lang syne?
+
+For auld lang syne, my dear,
+for auld lang syne,
+we'll take a cup of kindness yet
+for auld lang syne.</p>
   <button id="play" type="button" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path id="ico" d="M4 2l12 7-12 7z"/></svg><span>Play Auld Lang Syne</span></button>
-  <small>Words by Robert Burns, 1788. Sung by Frank C. Stanley, 1910. Public domain, via <a href="https://commons.wikimedia.org/wiki/File:Auld_Lang_Syne.ogg">Wikimedia Commons</a>.</small>
+  <small>Words after Robert Burns, 1788. Sung by Frank C. Stanley, 1910. Public domain, via <a href="https://commons.wikimedia.org/wiki/File:Auld_Lang_Syne.ogg">Wikimedia Commons</a>.</small>
   <audio id="song" src="auld-lang-syne.mp3" preload="none"></audio>
 </div></section>
 
@@ -190,7 +198,7 @@ setTimeout(()=>launch(3),900);
 
 if(live&&!WORDS.length&&!shown.length)document.querySelector('.flow').classList.add('bare');
 
-// Auld Lang Syne: a play button always; a second verse and the song itself at midnight
+// Auld Lang Syne: a play button always; and the song itself at midnight
 const song=$('song'),btn=$('play');
 btn.addEventListener('click',()=>song.paused?song.play().catch(()=>{}):song.pause());
 const sync=()=>{const on=!song.paused&&!song.ended;btn.setAttribute('aria-pressed',on);btn.lastChild.textContent=(on?'Pause':'Play')+' Auld Lang Syne';$('ico').setAttribute('d',on?'M3 2h4v14H3zM11 2h4v14h-4z':'M4 2l12 7-12 7z')};
@@ -198,8 +206,7 @@ for(const e of['play','pause','ended'])song.addEventListener(e,sync);
 let waited=false;
 const midnight=()=>{
   document.body.classList.add('newyear');
-  const v=$('syne').querySelector('p');
-  v.textContent="Should auld acquaintance be forgot,\nAnd never brought to mind?\nShould auld acquaintance be forgot,\nAnd auld lang syne!\n\n"+v.textContent;
+  $('until').textContent='On to 35!';
   if(waited)song.play().catch(()=>{});
 };
 
