@@ -10,12 +10,15 @@
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Grenze+Gotisch:wght@600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Afacad:wght@400;500;600&family=Mr+De+Haviland&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#240a2b;--plum:#3b0f45;--gold:#ffb52e;--pink:#ffd3d6}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--ink);color:var(--ink);color-scheme:light;font:18px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
-h1,.big{font-family:"Grenze Gotisch","Old English Text MT",Georgia,serif;font-weight:800;margin:0}
+body{margin:0;background:var(--ink);color:var(--ink);color-scheme:light;font:19px/1.55 Afacad,system-ui,sans-serif;overflow-x:clip}
+h1{font-family:"Mr De Haviland","Snell Roundhand",cursive;font-weight:400;margin:0;-webkit-text-stroke:.008em #fff}
+.big{font-weight:500}
+small{display:block;font-size:14px;line-height:1.4}
+small a{color:inherit}
 section{padding:clamp(56px,9vw,112px) max(5vw,20px)}
 .in{max-width:1180px;margin:auto}
 [hidden]{display:none!important}
@@ -24,17 +27,22 @@ section{padding:clamp(56px,9vw,112px) max(5vw,20px)}
 .hero{position:relative;overflow:hidden;min-height:100svh;align-items:flex-start}
 .hero .in{width:100%;margin:0 auto}
 #sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
-#bug{position:absolute;right:max(3vw,calc(50vw - 640px));bottom:5svh;width:min(56vw,88svh,820px);padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transform:rotate(-24deg)}
+#bug{--w:min(47vw,76svh,780px);position:absolute;left:calc(50% - var(--w)*.1);bottom:4svh;width:var(--w);padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transform:rotate(26deg) scaleX(-1)}
 #bug:focus-visible{outline:4px solid #fff;outline-offset:8px;border-radius:20px}
 #bug img{display:block;width:100%;height:auto;transform-origin:18% 85%}
 #bug.go img{animation:rip .6s}
 #butt{position:absolute;left:94%;top:68%}
 @keyframes rip{15%{transform:rotate(-7deg) scale(1.03,.97)}35%{transform:rotate(4deg)}55%{transform:rotate(-4deg)}75%{transform:rotate(2deg)}}
 @media(prefers-reduced-motion:reduce){#bug img{animation:none!important}}
-h1{font-size:min(23vw,23svh,280px);line-height:.92}
+h1{font-size:min(21.5vw,26svh,250px);line-height:.86;position:relative;z-index:1}
+.hero small{position:absolute;z-index:3;left:max(5vw,20px);bottom:16px;max-width:21em;color:var(--ink)}
 h1 span{display:block}
+h1 b{font-weight:400}
+#t{margin-left:1.35em}
 
 .art{padding:0}
+.art{background:var(--pink)}
+.art small{padding:10px max(5vw,20px) 0}
 .art img{display:block;width:100%;height:auto}
 
 .words{background:var(--pink)}
@@ -55,19 +63,19 @@ figcaption{padding-top:8px;font-size:16px}
 .mid{background:var(--ink);color:#fff}
 #clock{display:flex;justify-content:center;gap:clamp(14px,5vw,64px);text-align:center;font-size:16px}
 #clock .big{display:block;font-size:clamp(76px,19vw,230px);line-height:.85;color:var(--gold);min-width:1.05em}
-@media(max-width:760px){#bug{width:min(104vw,58svh);right:auto;left:50%;margin-left:calc(min(104vw,58svh)/-2);bottom:9svh}}
+@media(max-width:760px){h1{font-size:min(31vw,17svh)}h1 b{display:block}h1 b+b{margin-left:.12em}#t{margin-left:.5em}#bug{--w:min(84vw,50svh);left:calc(60% - var(--w)/2);bottom:17svh;transform:rotate(62deg) scaleX(-1)}}
 @media(max-width:600px){.art img{aspect-ratio:4/5;object-fit:cover;object-position:47% 50%}figure{grid-column:span 3}figure:last-child:nth-child(even){grid-column:span 6}figure:first-child img,figure:first-child .slot{aspect-ratio:4/5}}
 </style>
 </head>
 <body>
 
-<section class="hero"><div class="in"><h1><span>Happy</span> <span>birthday,</span> <span>Toots!</span></h1></div>
-<!-- June bug (Phyllophaga aemula), photo by the USGS Bee Inventory and Monitoring Lab. Public domain: https://www.flickr.com/photos/usgsbiml/16791627148 -->
+<section class="hero"><div class="in"><h1><span><b>Happy</b> <b>birthday,</b></span> <span id="t">Toots!</span></h1></div>
 <button id="bug" type="button" aria-label="Tap the June bug"><img src="junebug.webp" alt=""><i id="butt"></i></button>
-<canvas id="sky" aria-hidden="true"></canvas></section>
+<canvas id="sky" aria-hidden="true"></canvas>
+<small>June bug photo by Betsy Bangert and Mike Burchett, <a href="https://www.flickr.com/photos/usgsbiml/16791627148">USGS Bee Lab</a>. Public domain, background removed.</small></section>
 
-<!-- Jan van Kessel the elder (1626-1679), Insects, oil on copper, Fitzwilliam Museum. Public domain, via Wikimedia Commons -->
-<section class="art"><img src="insects.jpg" width="1892" height="1281" alt="17th century painting of a green longhorn beetle, a bumblebee, moths and other insects with orange flowers, by Jan van Kessel the elder"></section>
+<section class="art"><img src="insects.jpg" width="1892" height="1281" alt="17th century painting of a green longhorn beetle, a bumblebee, moths and other insects with orange flowers, by Jan van Kessel the elder">
+<small>Jan van Kessel the elder (1626–1679), <i>Insects</i>, oil on copper. Photo by Andrew Norman, © The Fitzwilliam Museum, Cambridge, via <a href="https://commons.wikimedia.org/wiki/File:Jan_van_Kessel_the_elder_(1626-1679)_-_Insects_-_506_-_Fitzwilliam_Museum.jpg">Wikimedia Commons</a>.</small></section>
 
 <section class="words"><div class="in" id="words"></div></section>
 
@@ -80,12 +88,12 @@ figcaption{padding-top:8px;font-size:16px}
 // WORDS: one line per paragraph, in quotes, separated by commas
 const WORDS=[];
 
-// PHOTOS: upload files next to this one, e.g. {src:'photo1.jpg',alt:'what it shows',caption:''}
+// PHOTOS: upload files next to this one, e.g. {src:'photo1.jpg',alt:'what it shows',caption:'',credit:''}
 const PHOTOS=[
-  {src:'',alt:'',caption:''},
-  {src:'',alt:'',caption:''},
-  {src:'',alt:'',caption:''},
-  {src:'',alt:'',caption:''}
+  {src:'',alt:'',caption:'',credit:''},
+  {src:'',alt:'',caption:'',credit:''},
+  {src:'',alt:'',caption:'',credit:''},
+  {src:'',alt:'',caption:'',credit:''}
 ];
 
 // Blank spots show in the preview but never on the real site
@@ -102,6 +110,7 @@ shown.forEach(p=>{
   const f=el('figure');
   if(p.src){const m=new Image();m.src=p.src;m.alt=p.alt;f.append(m)}else f.append(el('div','slot','Photo'));
   if(p.caption)f.append(el('figcaption','',p.caption));
+  if(p.credit)f.append(el('small','',p.credit));
   $('wall').append(f);
 });
 
@@ -138,7 +147,7 @@ const step=()=>{
 const launch=n=>{
   if(still)return;
   const b=$('butt').getBoundingClientRect(),h=cv.getBoundingClientRect(),x=b.x-h.x,y=b.y-h.y;
-  for(let i=0;i<n;i++){const rise=y-H*(.08+Math.random()*.3);rockets.push({x,y,vx:(Math.random()-.75)*Math.min(W/130,6),vy:-Math.sqrt(2*.09*Math.max(rise,60))})}
+  for(let i=0;i<n;i++){const rise=y-H*(.08+Math.random()*.3);rockets.push({x,y,vx:(Math.random()-.5)*Math.min(W/130,6),vy:-Math.sqrt(2*.09*Math.max(rise,60))})}
   if(!raf)raf=requestAnimationFrame(step);
 };
 size();addEventListener('resize',size);
